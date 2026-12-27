@@ -72,8 +72,8 @@ V1.0.0 首个公开版本
 | 应用简介 | 是 | ≤1000 字符；Markdown 仅支持 H1/H2/H3、加粗、有序/无序列表、超链接、代码块 | 见下方草稿 |
 | 内容标签 | 多选 | 最多 10 个 | 休闲益智、角色扮演 |
 | 作品图标 | 选填 | JPG/JPEG/PNG，≤4 MB，1024×1024 px | `vibelab/app-icon-1024.png` ✅ |
-| 宣传海报 | 是 | JPG/JPEG/PNG，≤5 MB，16:9，2560×1440 px | 待补 |
-| 详情页截图 | 是 | JPG/JPEG/PNG，1–7 张，单张 ≤5 MB，16:9，2560×1440 px（PICO 商店审核另要求至少 4 张不同内容） | 待补（头显内用 `pico-cli capture screenshot` 导出后裁成 16:9） |
+| 宣传海报 | 是 | JPG/JPEG/PNG，≤5 MB，16:9，2560×1440 px | `vibelab/poster-2560x1440.png` ✅ |
+| 详情页截图 | 是 | JPG/JPEG/PNG，1–7 张，单张 ≤5 MB，16:9，2560×1440 px（PICO 商店审核另要求至少 4 张不同内容） | `vibelab/screenshots/` 共 4 张 ✅（见 §6） |
 | 详情页视频 | 否 | 最多 3 个，MP4 ≤500 MB，1080p/1440p，封面 2560×1440 px | 待补 |
 
 **应用简介草稿（约 500 字符，符合 ≤1000 限制）**
@@ -99,6 +99,30 @@ V1.0.0 首个公开版本
 - 设计：深蓝紫星空背景 + 圆木桌面上的等距体素小岛（草方块、方块树、红顶小屋、石块），右下角一道青色控制器指针射线指向模型，对应「桌上看沙盘 + 射线操作」的核心体验。
 - 若之后上架 PICO Space Pro 的 PICO 商店：审核标准还要求 **分层图标**（2–3 层 1024×1024 PNG，内置包体或手动上传），VibeLab 不要求；届时可用 `app-icon-1024.png` 的 SVG 源（见提交记录）拆出背景 / 桌面模型 / 射线三层。
 
-## 6. 若之后再上 PICO 商店（非 VibeLab）还需准备
+## 6. 宣传海报与详情页截图
+
+### 6.1 宣传海报
+
+![Luanti-VR-Diorama 宣传海报](poster-2560x1440.png)
+
+- 规格：2560×1440 PNG（16:9），约 2.7 MB（≤5 MB）。
+- 文件：`vibelab/poster-2560x1440.png`。
+- 设计：深蓝紫星空背景；左侧为图标、`LUANTI-VR DIORAMA` 标题、中文标语「把方块世界，摆到面前的桌上。」、四条核心特性与 GitHub 地址；右侧为 16:9 实机画面窗口（河畔采集）与 3 张玩法缩略图（洞穴挖矿 / 背包与合成 / 草地遭遇战），风格与 `app-icon-1024.png` 统一。
+- 母版：渲染用 HTML 位于工作目录 `.tmp-sdk/poster/poster.html`（headless Chrome 以 2560×1440 截图），改文案可直接编辑后重渲染。
+
+### 6.2 详情页截图
+
+| 文件 | 画面内容 | 来源头显截图 |
+|---|---|---|
+| `vibelab/screenshots/01-river-woodcutting.jpg` | 河畔采集：沙盘第三人称、蓝色射线选中「橡木原木」并显示名称提示 | `luanti-shot9.jpeg` |
+| `vibelab/screenshots/02-cave-mining.jpg` | 洞穴挖矿：悬浮 HUD 居顶，射线指向矿石方块 | `luanti-shot13.jpeg` |
+| `vibelab/screenshots/03-inventory-crafting.jpg` | 背包与合成：VR 悬浮面板 | `luanti-shot3.jpeg` |
+| `vibelab/screenshots/04-forest-fight.jpg` | 草地遭遇战：骷髅、火焰与瞄准射线 | `luanti-shot8.jpeg` |
+
+- 规格：4 张，均为 2560×1440 JPG（16:9），单张 0.14–0.37 MB（≤5 MB），满足 VibeLab「1–7 张」与 PICO 商店「至少 4 张不同内容」的要求。
+- 制作方式：头显原始截图（`pico-cli capture screenshot`）为单眼 2592×2400；按 16:9 裁切为 2592×1458（同时裁掉 PICO 系统浮层），再用 Lanczos 缩放到 2560×1440。
+- 版本说明：`02` 为 HUD 位于视野上方的当前构建；`01`、`03`、`04` 截取于 HUD 仍在底部的早期构建（其余玩法画面与当前版本一致）。若希望 4 张全部为顶部 HUD，可在头显内重新截取明亮户外场景后按同样参数裁切替换。
+
+## 7. 若之后再上 PICO 商店（非 VibeLab）还需准备
 
 按 [应用发布前准备](https://developer-cn.picoxr.com/document/distribute/app-publish-prepare) 与 [应用信息审核标准](https://developer-cn.picoxr.com/document/distribute/app-information-review)：软件著作权证书（大陆商店）、应用备案号与主体（大陆商店）、隐私政策链接（必填）、IARC 分级（全球商店）、游戏版号（仅游戏且有内购时）、宣传海报（16:9 2560×1440 必填 + 1:1 1024×1024）、详情页图片 4–7 张（2560×1440）、一句话简介 ≤60 字符等。这些不在 VibeLab 的《发布指南》物料表内，但正式商店上架需要。
