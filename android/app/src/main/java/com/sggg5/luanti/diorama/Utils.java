@@ -1,4 +1,4 @@
-package net.minetest.minetest;
+package com.sggg5.luanti.diorama;
 
 import android.content.Context;
 import android.util.Log;

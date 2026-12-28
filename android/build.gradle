@@ -5,7 +5,7 @@ project.ext.set("versionMinor", 18)     // Version Minor
 project.ext.set("versionPatch", 0)      // Version Patch
 // ^ keep in sync with cmake
 
-project.ext.set("vrVersionName", "0.1.2-beta") // Version of the VR port (Meta Quest / PICO)
+project.ext.set("vrVersionName", "1.0.0") // Version of Luanti-VR-Diorama
 
 project.ext.set("versionBuild", 2)      // Version Build
 // ^ fourth version number to allow releasing Android-only fixes and beta versions

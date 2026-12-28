@@ -3,7 +3,7 @@ apply plugin: 'com.android.application'
 android {
 	ndkVersion "$ndk_version"
 	defaultConfig {
-		applicationId 'net.minetest.minetest'
+		applicationId 'com.sggg5.luanti.diorama'
 		minSdkVersion 29
 		compileSdk = 34
 		targetSdkVersion 35
@@ -53,7 +53,7 @@ android {
 		sourceCompatibility JavaVersion.VERSION_1_8
 		targetCompatibility JavaVersion.VERSION_1_8
 	}
-	namespace 'net.minetest.minetest'
+	namespace 'com.sggg5.luanti.diorama'
 }
 
 // Register one task for each locale file

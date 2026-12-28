@@ -17,7 +17,7 @@ You should have received a copy of the GNU Lesser General Public License along
 with this program; if not, see <https://www.gnu.org/licenses/>.
 */
 
-package net.minetest.minetest;
+package com.sggg5.luanti.diorama;
 
 import org.libsdl.app.SDLActivity;
 
@@ -65,7 +65,7 @@ public class GameActivity extends SDLActivity {
 	}
 
 	// For development: extra command line arguments, e.g.
-	// adb shell am start -n net.minetest.minetest/.MainActivity --esa args --go,--worldname,world
+	// adb shell am start -n com.sggg5.luanti.diorama/.MainActivity --esa args --go,--worldname,world
 	@Override
 	protected String[] getArguments() {
 		String[] args = getIntent().getStringArrayExtra("args");
@@ -240,7 +240,7 @@ public class GameActivity extends SDLActivity {
 			return;
 		}
 
-		Uri fileUri = FileProvider.getUriForFile(this, "net.minetest.minetest.fileprovider", file);
+		Uri fileUri = FileProvider.getUriForFile(this, "com.sggg5.luanti.diorama.fileprovider", file);
 
 		Intent intent = new Intent(Intent.ACTION_SEND, fileUri);
 		intent.setDataAndType(fileUri, getContentResolver().getType(fileUri));

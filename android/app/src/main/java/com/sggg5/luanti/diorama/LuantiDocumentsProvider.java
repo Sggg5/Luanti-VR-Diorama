@@ -1,4 +1,4 @@
-package net.minetest.minetest;
+package com.sggg5.luanti.diorama;
 
 import static android.provider.DocumentsContract.Document;
 import static android.provider.DocumentsContract.Root;

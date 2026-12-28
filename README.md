@@ -53,7 +53,7 @@ cd android
 # 产物：android/app/build/outputs/apk/release/app-arm64-v8a-release-unsigned.apk
 ```
 
-## 安装到头显（以 PICO 为例，包名 `net.minetest.minetest`）
+## 安装到头显（以 PICO 为例，包名 `com.sggg5.luanti.diorama`）
 
 ```bash
 # 1) 对齐、签名、安装（未签名产物不能直接安装）
@@ -62,10 +62,10 @@ apksigner sign --ks my.keystore --out app-signed.apk app-aligned.apk
 adb install -r app-signed.apk
 
 # 2) 把 mod 推到设备的 Mineclonia 目录（假设 Mineclonia 已装在设备上）
-adb push mods/third_person_vr /sdcard/Android/data/net.minetest.minetest/files/Minetest/games/mineclonia/mods/
+adb push mods/third_person_vr /sdcard/Android/data/com.sggg5.luanti.diorama/files/Minetest/games/mineclonia/mods/
 
 # 3) 启动并直接进入世界
-adb shell am start -n net.minetest.minetest/.MainActivity --esa args --go,--worldname,world1
+adb shell am start -n com.sggg5.luanti.diorama/.MainActivity --esa args --go,--worldname,world1
 ```
 
 ## 配置（`minetest.conf`）
