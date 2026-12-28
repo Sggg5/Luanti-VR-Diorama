@@ -49,18 +49,18 @@ V1.0.0 首个公开版本
 
 | 要求 | 本仓库现状 | 状态 |
 |---|---|---|
-| APK 由平台统一签名，**keystore、签名密码不得进入仓库** | 已从跟踪列表移除上游自带的 `android/keystore-minetest.jks`，并在 `.gitignore` 增加 `*.jks`、`*.keystore`；签名请在本地用 `keytool` 生成自己的 keystore，不要提交 | ✅ |
+| APK 由平台统一签名，**keystore、签名密码不得进入仓库** | 已从跟踪列表移除上游自带的 `android/keystore-minetest.jks`，并在 `.gitignore` 增加 `*.jks`、`*.keystore`；GitHub Releases 的 APK 使用本地自生成 keystore 签名（仅存于工作目录 `.tmp-sdk/`，不入仓库），签名证书 SHA-256：`4cbdd08dffecd22fb8544555c2ffd8fc6652c837d36104fa3554bae57ba4c3ee` | ✅ |
 | 仓库不得包含 `local.properties` | `android/local.properties` 仅本地存在，已由 `android/.gitignore` 忽略 | ✅ |
 | 仓库不得包含任何 token / 密码 | 仓库内无 token；提交前请再自查 `git grep -nIi "token\|password\|secret"` | ✅ |
 | `gradle.properties` 不写 `org.gradle.java.home` | `android/gradle.properties` 未设置该项 | ✅ |
-| 包名不得沿用模板默认值、不得与其他应用重复，首次提交后不再更改 | ⚠️ 当前 `applicationId = net.minetest.minetest`（沿用上游 Luanti 官方包名），可能与其他应用冲突，也不代表本作品。正式提交前建议改为自己的包名并同步 `namespace` / 启动 Activity / 签名；改后不要更换 | ⚠️ 待决定 |
+| 包名不得沿用模板默认值、不得与其他应用重复，首次提交后不再更改 | 已改为自有包名 `com.sggg5.luanti.diorama`（同步 `applicationId`、`namespace`、Java 源码包路径、`AndroidManifest.xml` 的两个 provider authority、`proguard-rules.pro` 与启动器名称 `Luanti-VR Diorama` / `沙盘 Luanti`）。**首次提交后不要更换** | ✅ |
 | 依赖仓库只允许 google() / mavenCentral() / gradlePluginPortal() / 工程内 flatDir | `android/build.gradle` 只使用 `google()`、`mavenCentral()` | ✅ |
 | Gradle 发行包只从 services.gradle.org 下载 | `android/gradle/wrapper/gradle-wrapper.properties` → `gradle-8.14.5-bin.zip`（services.gradle.org） | ✅ |
 | 只有一个 Application module | `android/app` 为唯一 App；`android/native` 为原生构建子工程 | ✅ |
 | 不保留 APK 产物，`.gitignore` 覆盖构建输出并含 `*.apk` | 根 `.gitignore` 含 `*.apk`；`android/.gitignore` 等忽略 `build/`、`.gradle/`、`.cxx/` 等 | ✅ |
 | 单文件大小：>50 MB 警告、>100 MB 拒绝推送 | 已跟踪文件中无大文件；`libluanti.so`（约 169 MB）等产物位于被忽略的 `build/` 目录，不入库 | ✅ |
 | targetSdk 35/36、minSdk ≥26、仅 `arm64-v8a` | `targetSdkVersion 35`、`minSdkVersion 29`、ABI splits 仅 `arm64-v8a` | ✅ |
-| 16 KB 页对齐：每个 `.so` 全部 LOAD 段对齐 ≥ `0x4000` | 尚未验证。当前用 NDK 26.1 构建，PICO 现役设备为 4 KB 页；提交前可用 `llvm-readelf -l` / `zipalign -c -P 16 -v 4` 自查 | ⚠️ 待验证 |
+| 16 KB 页对齐：每个 `.so` 全部 LOAD 段对齐 ≥ `0x4000` | 已验证：NDK 29.0.14206865 构建，`libc++_shared.so`、`libluanti.so`、`libopenxr_loader.so` 所有 LOAD 段 `Align=0x4000`，`zipalign -c -P 16 -v 4` 通过，`apksigner verify` 通过（v3 scheme） | ✅ |
 | Unity / IL2CPP / `.vibelab-prebuilt.json` 等条款 | 非 Unity 工程，不适用 | – |
 
 ## 4. 素材物料
@@ -123,6 +123,15 @@ V1.0.0 首个公开版本
 - 制作方式：头显原始截图（`pico-cli capture screenshot`）为单眼 2592×2400；按 16:9 裁切为 2592×1458（同时裁掉 PICO 系统浮层），再用 Lanczos 缩放到 2560×1440。
 - 版本说明：`02` 为 HUD 位于视野上方的当前构建；`01`、`03`、`04` 截取于 HUD 仍在底部的早期构建（其余玩法画面与当前版本一致）。若希望 4 张全部为顶部 HUD，可在头显内重新截取明亮户外场景后按同样参数裁切替换。
 
-## 7. 若之后再上 PICO 商店（非 VibeLab）还需准备
+## 7. 安装包获取方式（GitHub Releases）
+
+VibeLab 技术栈选「其他 → `OpenXR`」时不支持平台云端打包与直接体验，需在作品信息中给出安装包获取方式：
+
+- Release 页：[V1.0.0](https://github.com/Sggg5/Luanti-VR-Diorama/releases/tag/V1.0.0)
+- APK 直链：[Luanti-VR-Diorama-V1.0.0-arm64-v8a.apk](https://github.com/Sggg5/Luanti-VR-Diorama/releases/download/V1.0.0/Luanti-VR-Diorama-V1.0.0-arm64-v8a.apk)
+- 规格：约 34.8 MB；`arm64-v8a`；minSdk 29 / targetSdk 35；`versionName=1.0.0`；已包含新应用图标、自有包名与 16 KB 页对齐；签名证书 SHA-256：`4cbdd08dffecd22fb8544555c2ffd8fc6652c837d36104fa3554bae57ba4c3ee`。
+- 注意：包名改变后是从旧版 `net.minetest.minetest` 换到新包名的**全新安装**，世界与设置数据不会自动迁移；首次进入会重新释放内置资源，游戏内容（如 Mineclonia）与配套 mod 需单独安装。
+
+## 8. 若之后再上 PICO 商店（非 VibeLab）还需准备
 
 按 [应用发布前准备](https://developer-cn.picoxr.com/document/distribute/app-publish-prepare) 与 [应用信息审核标准](https://developer-cn.picoxr.com/document/distribute/app-information-review)：软件著作权证书（大陆商店）、应用备案号与主体（大陆商店）、隐私政策链接（必填）、IARC 分级（全球商店）、游戏版号（仅游戏且有内购时）、宣传海报（16:9 2560×1440 必填 + 1:1 1024×1024）、详情页图片 4–7 张（2560×1440）、一句话简介 ≤60 字符等。这些不在 VibeLab 的《发布指南》物料表内，但正式商店上架需要。
